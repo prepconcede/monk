@@ -2,6 +2,7 @@ node_modules/
 dist/
 target/
 release/
+.cargo/config.toml
 *.log
 .DS_Store
 Thumbs.db

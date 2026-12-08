@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+pub use shiba_dsp::ClickTimbre;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -62,21 +63,6 @@ pub enum DrumMapPreset {
 impl Default for DrumMapPreset {
     fn default() -> Self {
         Self::SuperiorDrummer3
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum ClickTimbre {
-    Sine,
-    Woodblock,
-    Rimshot,
-    HiHat,
-}
-
-impl Default for ClickTimbre {
-    fn default() -> Self {
-        Self::Woodblock
     }
 }
 

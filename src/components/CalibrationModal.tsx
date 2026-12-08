@@ -222,7 +222,7 @@ export const CalibrationModal: React.FC<CalibrationModalProps> = ({
                     Удар: {tunerHit.deltaMs !== null ? `${tunerHit.deltaMs > 0 ? "+" : ""}${tunerHit.deltaMs.toFixed(1)} мс` : "—"}
                   </span>
                   <span className="badge warm">
-                    Среднее: {tunerHit.avgDeltaMs !== null ? `${tunerHit.avgDeltaMs > 0 ? "+" : ""}${tunerHit.avgDeltaMs.toFixed(1)} мс` : "—"}
+                    Среднее: {tunerHit.rollingMeanMs !== null ? `${tunerHit.rollingMeanMs > 0 ? "+" : ""}${tunerHit.rollingMeanMs.toFixed(1)} мс` : "—"}
                   </span>
                 </div>
               )}

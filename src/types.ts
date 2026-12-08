@@ -234,10 +234,12 @@ export interface LoopbackCalibrationResult {
 export interface TunerHitPayload {
   beatNum: number;
   deltaMs: number | null;
-  avgDeltaMs: number | null;
+  rawDeltaMs: number | null;
+  rollingMeanMs: number | null;
   jitterMs: number | null;
-  sampleCount: number;
-  appliedLatencyMs: number;
+  matchedCount: number;
+  isMissed: boolean;
+  currentLatencyMs: number;
 }
 
 export interface StreamEndpointDiag {
