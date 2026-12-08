@@ -554,6 +554,15 @@ pub fn start_take(
         );
 
         if !report.events.is_empty() {
+            logger::log_info(&format!(
+                "take_done: targets={} hit_rate={:.1}% mean_delta={:+.2}ms std={:.2}ms effective={:.2}ms implied_raw={:.2}ms",
+                report.total_targets,
+                report.hit_rate,
+                report.mean_offset_ms,
+                report.std_dev_ms,
+                eff_lat,
+                eff_lat + report.mean_offset_ms,
+            ));
             if let Ok(id) = db.save_take(&report) {
                 report.id = Some(id);
             }

@@ -18,7 +18,7 @@
 - **Оболочка:** Tauri v2 (Windows Desktop / macOS).
 - **Общее аудио/DSP-ядро:** [`shiba-audio`](https://github.com/prepconcede/shiba-audio.git) (локально `C:\Users\ivank\Ai\Projects\shiba-audio`), используется совместно с проектом **Bonk**:
   - `shiba-dsp` — чистый Rust (`transient` с `attack_peak_db`/`short_rms_db`, `VoiceEngine`, `score_live_window`, математика калибровок).
-  - `shiba-audio` — `cpal`-слой (`StreamSyncState` с WASAPI QPC wall-clock синхронизацией из Bonk `v0.6.5`, `list_audio_devices`, `build_input/output_stream`, VU-монитор и полные потоки Loopback / Tap / Live-тюнера калибровки).
+  - `shiba-audio` — `cpal`-слой (`StreamSyncState` с отключённым ложным `stream_offset` на Windows WASAPI Shared и аппаратным `StreamInstant` на macOS CoreAudio из Bonk `v0.6.6`, расширенная диагностика `audio_diag` с `cb=[t1,t2,t3]ms` и `tuner_done`, `list_audio_devices`, `build_input/output_stream`, VU-монитор и полные потоки Loopback / Tap / Live-тюнера калибровки).
   - Локальный `.cargo/config.toml` (в `.gitignore`) патчит `shiba-audio` на `../shiba-audio/crates/...` для мгновенного синка правок между Bonk и Monk; перед пушем/релизом изменения нужно запушить в `shiba-audio`.
 - **Ядро / DSP:** чистый Rust (`crates/monk-core`), без зависимостей от `tauri`, `cpal`, `rusqlite` (реэкспортирует `shiba-dsp`).
 - **MIDI:** `midly` (SMF Type 0/1, полный Tempo Map + Time Signatures, пресеты Addictive Drums 2 / Superior Drummer 3 / GM).

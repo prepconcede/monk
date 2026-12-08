@@ -1,6 +1,6 @@
 [package]
 name = "monk"
-version = "0.1.0"
+version = "0.1.1"
 description = "Monk — MIDI Drum Lock-In Trainer"
 edition = "2021"
 
